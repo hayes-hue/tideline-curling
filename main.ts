@@ -21,6 +21,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const entryName = 'TIDELINE — Championship Curling';
 const entryTagline = 'Sweep a glass ribbon, then read how every later stone curls across it.';
+const sheetNote = 'Four ends, eight clubs, one hammer: TIDELINE keeps every end honest.';
+const iceNote = 'Frost resets each end, but the glass ribbon remembers every sweep.';
+console.log(sheetNote);
+console.log(iceNote);
 console.log(`Entering ${entryName}: ${entryTagline}`);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
