@@ -118,7 +118,7 @@ const G={
  log:[],history:[],upgrades:{},toast:'',toastT:0,
  stats:{draws:0,takeouts:0,guards:0,sweeps:0,perfect:0,removed:0},
  message:'',subMessage:'',aiTimer:0,report:null,hoverClub:-1,
- menuSel:{club:0,granite:0,ends:6},frame:0,shake:0
+ menuSel:{club:0,granite:0,ends:6},frame:0,shake:0,paused:false
 };
 function toast(t){G.toast=t;G.toastT=220;}
 function log(t){G.log.unshift(t);if(G.log.length>7)G.log.pop();}
@@ -516,7 +516,7 @@ function drawHUD(){
  text('MATCH LOG',1052,222,11,'#ffd98a','left',true);
  G.log.slice(0,6).forEach((l,i)=>wrap(l,1052,242+i*26,204,10.5,'#cfe9f7',12));
  text('Mouse aim · hold SPACE weight',1052,402,10.5,'#8fb8d4');
- text('S / hold mouse = sweep',1052,416,10.5,'#8fb8d4');
+ text('S / hold mouse = sweep · P pause',1052,416,10.5,'#8fb8d4');
  if(G.toastT>0){panel(440,434,400,36,'rgba(20,60,30,.94)');
    text(G.toast,640,452,14,'#c9ffd9','center',true);}
 }
@@ -639,6 +639,7 @@ const keys={};
 addEventListener('keydown',e=>{
  if(e.repeat)return;keys[e.code]=true;
  if(e.code==='KeyM'){audioOn=!audioOn;return;}
+ if(e.code==='KeyP'&&G.screen==='play'){G.paused=!G.paused;return;}
  if(G.screen==='menu'){
    if(e.code==='KeyG')G.menuSel.granite=(G.menuSel.granite+1)%GRANITES.length;
    if(e.code==='KeyL')G.menuSel.ends=G.menuSel.ends===6?8:(G.menuSel.ends===8?4:6);
@@ -669,6 +670,7 @@ addEventListener('keyup',e=>{keys[e.code]=false;
 
 /* ---------- main loop ---------- */
 function update(){
+ if(G.paused)return;
  G.frame++;
  if(G.toastT>0)G.toastT--;
  if(G.shake>0)G.shake*=0.8;
@@ -692,6 +694,7 @@ function draw(){
  else if(G.screen==='upgrade')drawUpgrade();
  else if(G.screen==='report')drawReport();
  else{drawSheet();drawHUD();}
+ if(G.paused&&G.screen==='play'){ctx.fillStyle='rgba(4,14,24,.55)';ctx.fillRect(0,0,W,H);panel(490,196,300,88,'rgba(6,22,38,.95)');text('PAUSED',640,228,26,'#ffd98a','center',true);text('Press P to resume',640,258,13,'#bfe3f7','center');}
  ctx.restore();
 }
 function loop(){update();draw();requestAnimationFrame(loop);}
